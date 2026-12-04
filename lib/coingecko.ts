@@ -137,13 +137,21 @@ function parsePool(raw: RawPool, byId: Map<string, RawToken>): Pool {
     { buys?: number; sells?: number }
   >;
   const dexId = raw.relationships?.dex?.data?.id ?? "unknown";
+  const poolName = String(a.name ?? "Unknown pool");
+  const baseToken = parseToken(raw.relationships?.base_token?.data?.id, byId);
+  const quoteToken = parseToken(raw.relationships?.quote_token?.data?.id, byId);
+  // Fallback: derive symbols from the pool name ("SOL / USDC") when the
+  // response carries no `included` token objects.
+  const nameParts = poolName.split("/").map((s) => s.trim());
+  if (baseToken.symbol === "?" && nameParts[0]) baseToken.symbol = nameParts[0];
+  if (quoteToken.symbol === "?" && nameParts[1]) quoteToken.symbol = nameParts[1];
   return {
     address: String(a.address ?? ""),
-    name: String(a.name ?? "Unknown pool"),
+    name: poolName,
     dexId,
     dexName: dexDisplayName(dexId),
-    baseToken: parseToken(raw.relationships?.base_token?.data?.id, byId),
-    quoteToken: parseToken(raw.relationships?.quote_token?.data?.id, byId),
+    baseToken,
+    quoteToken,
     basePriceUsd: num(a.base_token_price_usd),
     quotePriceUsd: num(a.quote_token_price_usd),
     priceQuotePerBase: num(a.base_token_price_quote_token),

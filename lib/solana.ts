@@ -124,7 +124,7 @@ export async function getAccountInfo(address: string): Promise<AccountInfo> {
     exists: true,
     owner,
     ownerName: KNOWN_PROGRAMS[owner] ?? null,
-    lamports: info.lamports,
+    lamports: Number(info.lamports),
     dataLength: info.data.length,
     executable: info.executable,
   };
