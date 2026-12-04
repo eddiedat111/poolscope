@@ -11,11 +11,10 @@ Built for the **CoinGecko Long Tail Hackathon** (Superteam Earn),
 right, and is the risk handled?* — PoolScope is designed around exactly
 that question.
 
-<!-- Screenshots: add before submission
-![Trending pools](docs/screenshot-trending.png)
-![LP planner](docs/screenshot-planner.png)
-![Compare pools](docs/screenshot-compare.png)
--->
+![Trending Solana pools](public/screenshots/screenshot-trending.png)
+![LP position planner](public/screenshots/screenshot-planner.png)
+![Compare pools for a token](public/screenshots/screenshot-compare.png)
+![Token risk panel — live Solana RPC reads](public/screenshots/screenshot-risk.png)
 
 ## What it does
 
@@ -166,6 +165,8 @@ test/lpmath.test.ts        Unit tests (26 tests, textbook values)
 ```
 
 ## Demo
+
+**▶ Demo video (2:14):** https://raw.githubusercontent.com/eddiedat111/poolscope/master/demo.mp4
 
 See [DEMO.md](./DEMO.md) for the ≤3-minute walkthrough script.
 
